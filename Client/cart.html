@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - OptiGlow</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center bg-white shadow px-6 py-4">
+    <a href="index.html" class="text-2xl font-bold">OptiGlow</a>
+    <div class="flex gap-6">
+      <a href="index.html" class="hover:text-indigo-600">Home</a>
+      <a href="shop.html" class="hover:text-indigo-600">Shop</a>
+      <a href="#about" class="hover:text-indigo-600">About</a>
+      <a href="#contact" class="hover:text-indigo-600">Contact</a>
+      <a href="cart.html" class="text-indigo-600 font-semibold">Cart 🛒</a>
+    </div>
+  </nav>
+
+  <!-- Cart Section -->
+  <section class="flex-1 container mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-6">Your Shopping Cart</h1>
+    <div id="cartItems" class="space-y-4"></div>
+
+    <div class="mt-6 flex justify-between items-center">
+      <p class="text-xl font-semibold">Total: ₹<span id="cartTotal">0.00</span></p>
+      <button onclick="showCheckout()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg">
+        Proceed to Checkout
+      </button>
+    </div>
+
+    <!-- Checkout Section -->
+    <div id="checkoutSection" class="mt-10 hidden bg-white p-6 rounded-lg shadow-lg">
+      <h2 class="text-2xl font-bold mb-4">Checkout</h2>
+
+      <!-- Order Summary -->
+      <div id="orderSummary" class="mb-6"></div>
+
+      <!-- Shipping Info -->
+      <h3 class="text-lg font-semibold mb-2">Shipping Information</h3>
+      <form id="checkoutForm" class="space-y-4">
+        <input id="shipName" type="text" placeholder="Full Name" class="w-full p-3 border rounded" required>
+        <input id="shipEmail" type="email" placeholder="Email Address" class="w-full p-3 border rounded" required>
+        <input id="shipPhone" type="text" placeholder="Phone Number" class="w-full p-3 border rounded" required>
+        <textarea id="shipAddress" placeholder="Shipping Address" class="w-full p-3 border rounded" required></textarea>
+
+        <!-- Payment Options -->
+        <h3 class="text-lg font-semibold mt-4">Payment Method</h3>
+        <div class="space-y-2">
+          <label class="flex items-center gap-2">
+            <input type="radio" name="payment" value="cod" required> Cash on Delivery
+          </label>
+          <label class="flex items-center gap-2">
+            <input type="radio" name="payment" value="card"> Credit/Debit Card
+          </label>
+          <label class="flex items-center gap-2">
+            <input type="radio" name="payment" value="upi"> UPI
+          </label>
+        </div>
+
+        <!-- Place Order -->
+        <button id="placeOrderBtn" type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg mt-4">
+          Place Order - ₹0.00
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-gray-900 text-white py-6 text-center">
+    <p>&copy; 2025 OptiGlow. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const cartContainer = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const checkoutSection = document.getElementById('checkoutSection');
+    const orderSummary = document.getElementById('orderSummary');
+    const placeOrderBtn = document.getElementById('placeOrderBtn');
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart = cart.map(item => ({ ...item, qty: item.qty || 1, price: Number(item.price) || 0 }));
+
+    function format(num) { return Number(num).toFixed(2); }
+
+    function renderCart() {
+      if (!cart.length) {
+        cartContainer.innerHTML = '<p class="text-gray-600">Your cart is empty.</p>';
+        cartTotalEl.textContent = format(0);
+        return;
+      }
+
+      let total = 0;
+      cartContainer.innerHTML = cart.map((item, index) => {
+        total += item.price * item.qty;
+        return `
+          <div class="flex justify-between items-center bg-white p-4 rounded shadow">
+            <div class="flex items-center gap-4">
+              <img src="${item.imageUrl}" alt="${item.name}" class="w-20 h-20 object-cover rounded">
+              <div>
+                <p class="font-semibold">${item.name}</p>
+                <p class="text-sm text-gray-600">₹${format(item.price)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="updateQty(${index}, -1)" class="px-2 bg-gray-200 rounded">-</button>
+              <span>${item.qty}</span>
+              <button onclick="updateQty(${index}, 1)" class="px-2 bg-gray-200 rounded">+</button>
+              <button onclick="removeItem(${index})" class="ml-4 text-red-500">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      cartTotalEl.textContent = format(cart.reduce((sum, it) => sum + it.price * it.qty, 0));
+    }
+
+    function updateQty(i, change) {
+      cart[i].qty += change;
+      if (cart[i].qty <= 0) cart.splice(i, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function removeItem(i) {
+      cart.splice(i, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function showCheckout() {
+      const customer = localStorage.getItem('customer');
+      if (!cart.length) { alert("🛒 Your cart is empty!"); return; }
+      if (!customer) { localStorage.setItem('redirectAfterLogin','cart'); window.location.href="signin.html"; return; }
+
+      checkoutSection.classList.remove('hidden');
+
+      let total = cart.reduce((sum, it) => sum + it.price * it.qty, 0);
+      orderSummary.innerHTML = cart.map(it => `<p>${it.name} x ${it.qty} = ₹${format(it.price*it.qty)}</p>`).join('') +
+        `<p class="font-semibold mt-2">Total: ₹${format(total)}</p>`;
+      placeOrderBtn.textContent = `Place Order - ₹${format(total)}`;
+    }
+
+    // Handle checkout form submission
+    document.getElementById('checkoutForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const form = e.target;
+      const payment = form.payment.value;
+      const total = cart.reduce((sum, it) => sum + it.price * it.qty, 0);
+      const customer = {
+        name: form.shipName.value,
+        email: form.shipEmail.value,
+        phone: form.shipPhone.value,
+        address: form.shipAddress.value
+      };
+
+      // Save order to localStorage
+      let orders = JSON.parse(localStorage.getItem('orders')) || [];
+      orders.push({
+        items: [...cart],
+        customer,
+        payment,
+        total,
+        date: new Date().toISOString()
+      });
+      localStorage.setItem('orders', JSON.stringify(orders));
+
+      alert(`✅ Order placed!\nTotal: ₹${format(total)}\nPayment Method: ${payment}`);
+
+      // Clear cart
+      cart = [];
+      localStorage.setItem('cart','[]');
+      renderCart();
+      checkoutSection.classList.add('hidden');
+      form.reset();
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>

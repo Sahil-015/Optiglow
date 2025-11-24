@@ -1,0 +1,103 @@
+
+/* OptiGlow Global Stylesheet - styles.css */
+/* Typography & Theme Tokens */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --brand:#4f46e5;           /* indigo-600 */
+  --brand-700:#4338ca;       /* indigo-700 */
+  --ink:#111827;             /* gray-900 */
+  --muted:#6b7280;           /* gray-500 */
+  --bg:#ffffff;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --success:#10b981;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+  --shadow:0 10px 25px rgba(0,0,0,.08);
+  --radius:1rem;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+
+/* Layout helpers */
+.container-xl{max-width:80rem;margin-inline:auto;padding-inline:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:.5rem;padding:.65rem 1rem;border-radius:.75rem;border:1px solid transparent;
+  font-weight:600;cursor:pointer;transition:transform .06s ease,box-shadow .2s ease,background .2s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-700)}
+.btn-outline{background:#fff;border-color:var(--border);color:var(--ink)}
+.btn-outline:hover{border-color:var(--brand);color:var(--brand)}
+.btn-danger{background:var(--danger);color:#fff}
+.badge{display:inline-block;padding:.15rem .5rem;border-radius:.5rem;background:#eef2ff;color:#3730a3;font-size:.75rem}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .6s ease both}
+@keyframes floatY{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.float{animation:floatY 4s ease-in-out infinite}
+@keyframes shimmer{0%{background-position:-500px 0}100%{background-position:500px 0}}
+.skeleton{background:linear-gradient(90deg,#eee 0,#f5f5f5 50%,#eee 100%);background-size:1000px 100%;animation:shimmer 1.6s infinite linear}
+.blur-in{filter:blur(12px);opacity:.6;transition:filter .6s ease,opacity .6s ease}
+.blur-in.loaded{filter:blur(0);opacity:1}
+
+/* Images */
+img{max-width:100%;height:auto;display:block}
+.img-cover{width:100%;height:100%;object-fit:cover}
+.img-contain{width:100%;height:100%;object-fit:contain}
+
+/* Hero */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:#000;color:#fff;
+}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.hero-bg img.active{opacity:1}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,.15));z-index:0}
+.hero-cta{position:relative;z-index:1;text-align:center;padding:1rem}
+.scroll-indicator{margin-top:2rem;font-size:1.5rem}
+
+/* Product grid cards */
+.product-card{border-radius:1rem;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .2s ease}
+.product-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.1)}
+.product-img{width:100%;height:12rem;object-fit:cover}
+.product-body{padding:1rem}
+.price{color:var(--brand);font-weight:700}
+
+/* Navbar */
+.nav-blur{backdrop-filter:saturate(120%) blur(8px);background:rgba(255,255,255,.7)}
+
+/* Footer */
+.footer{background:#111827;color:#e5e7eb}
+.footer a{color:#a5b4fc}
+
+/* Admin panel */
+.admin-pill{position:absolute;top:.5rem;right:.5rem}
+.admin-list > .item{position:relative;padding:1rem;border:1px solid var(--border);border-radius:.75rem;background:#f9fafb}
+.admin-list .delete{position:absolute;top:.5rem;right:.5rem}
+
+/* Cart */
+.cart-card{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem;border:1px solid var(--border);border-radius:1rem;background:#fff;box-shadow:var(--shadow)}
+
+/* Utility spacers for non-Tailwind pages */
+.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}
+
+/* Responsive helpers for images used in this project
+   Recommended source sizes:
+   - Hero backgrounds: 1920x1080 (desktop), 1280x720 (tablet), 768x432 (mobile), JPG/WebP
+   - Hero foreground (hero-specs.png): up to 1000x600, transparent PNG/WebP
+   - Product images: square 800x800 (or 1200x1200 for retina), JPG/WebP
+   - Logo: 256x256 PNG + favicon 32x32/16x16 + app icon 512x512
+*/

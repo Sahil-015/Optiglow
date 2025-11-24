@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prashant Optics</title>
+  <meta name="description" content="Shop stylish, durable, and affordable eyewear at Prashant Optics."/>
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+  <!-- ✅ Navbar -->
+  <header class="bg-white/80 nav-blur shadow sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-extrabold text-indigo-600">Prashant Optics</h1>
+      <nav class="space-x-6 flex items-center">
+        <a href="#" class="text-gray-700 hover:text-indigo-600">Home</a>
+        <a href="#shop" class="text-gray-700 hover:text-indigo-600">Shop</a>
+        <a href="#contact" class="text-gray-700 hover:text-indigo-600">Contact</a>
+        <a href="admin.html" class="text-gray-700 hover:text-indigo-600">Admin</a>
+        <a href="#footer" class="text-gray-700 hover:text-indigo-600">About Us</a>
+        <a href="signin.html" id="signinLink" class="text-gray-700 hover:text-indigo-600">Sign In</a>
+        <div class="relative">
+          <a href="cart.html" class="text-gray-700 hover:text-indigo-600 relative">
+            🛒 <span id="cart-count" class="absolute -top-2 -right-3 bg-indigo-600 text-white text-xs px-1.5 rounded-full">0</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ✅ Logout Script -->
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const signinLink = document.getElementById("signinLink");
+    const customer = localStorage.getItem("customer");
+
+    if (signinLink && customer) {
+      const logoutBtn = document.createElement("button");
+      logoutBtn.textContent = "Logout";
+      logoutBtn.className = "text-red-500 hover:text-red-700 font-semibold";
+      logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem("customer");
+        localStorage.removeItem("redirectAfterLogin");
+        alert("You have been logged out.");
+        location.reload();
+      });
+      signinLink.replaceWith(logoutBtn);
+    }
+  });
+  </script>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="images/image1.jpg" alt="Lifestyle 1" class="hero-img active">
+      <img src="images/image2.jpg" alt="Lifestyle 2" class="hero-img">
+      <img src="images/image3.jpg" alt="Lifestyle 3" class="hero-img">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-cta">
+      <h1 class="text-5xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Explore our collection</h1>
+      <p class="text-lg md:text-xl max-w-xl mx-auto opacity-90">Discover the perfect pair for your eyes</p>
+      <img src="images/hero-specs.png" class="mx-auto mt-6 max-h-[300px] object-contain float" />
+      <div class="scroll-indicator animate-bounce">↓</div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="shop" class="py-12 px-4 max-w-7xl mx-auto">
+    <h3 class="text-3xl font-semibold mb-6 text-center text-indigo-700">Our Products</h3>
+    <div class="product-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"></div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="p-6 max-w-xl mx-auto bg-white rounded-2xl shadow-md mt-10">
+    <h2 class="text-2xl font-bold mb-4 text-center">📬 Contact Us</h2>
+    <form id="contactForm" class="space-y-4">
+      <input type="text" id="name" placeholder="Your Name" required class="w-full p-2 border rounded" />
+      <input type="email" id="email" placeholder="Your Email" required class="w-full p-2 border rounded" />
+      <textarea id="message" rows="4" placeholder="Your Message" required class="w-full p-2 border rounded"></textarea>
+      <button type="submit" class="btn btn-primary w-full">Send Message</button>
+      <p id="contactStatus" class="text-center font-semibold mt-2 hidden"></p>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer mt-20">
+    <div class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
+      <div>
+        <h3 class="text-xl font-bold text-white mb-2">About Prashant Optics</h3>
+        <p class="text-sm leading-relaxed opacity-90">
+          Prashant Optics is your one-stop shop for stylish, affordable, and durable eyewear. We blend fashion with function to help you see clearer — and look sharper.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-xl font-bold text-white mb-2">Contact Us</h3>
+        <p class="text-sm">📍 123 Opti Street, Vision City, India</p>
+        <p class="text-sm">📞 +91 98765 43210</p>
+        <p class="text-sm">📧 support@prashantoptics.in</p>
+      </div>
+      <div>
+        <h3 class="text-xl font-bold text-white mb-2">Follow Us</h3>
+        <p class="text-sm">📸 Instagram: <a href="#" class="hover:underline">@prashantoptics</a></p>
+        <p class="text-sm">🌐 Website: <a href="#" class="hover:underline">www.prashantoptics.in</a></p>
+      </div>
+    </div>
+    <div class="text-center py-4 border-t border-gray-700 text-sm">
+      © 2025 Prashant Optics. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Product + Contact Scripts -->
+  <script>
+    const API_BASE = window.API_BASE || "http://localhost:5000";
+
+    const heroImgs = () => Array.from(document.querySelectorAll(".hero-img"));
+    let heroIdx = 0;
+    function cycleHero(){
+      const imgs = heroImgs();
+      if(imgs.length < 2) return;
+      imgs.forEach((im,i)=>im.classList.toggle("active", i===heroIdx));
+      heroIdx = (heroIdx + 1) % imgs.length;
+    }
+    setInterval(cycleHero, 5000);
+
+    async function loadProducts() {
+      const container = document.querySelector('.product-grid');
+      container.innerHTML = Array.from({length:8}).map(()=>`
+        <div class="product-card overflow-hidden">
+          <div class="skeleton" style="height:12rem"></div>
+          <div class="product-body">
+            <div class="skeleton" style="height:22px;width:70%"></div>
+            <div class="skeleton mt-2" style="height:16px;width:95%"></div>
+            <div class="skeleton mt-2" style="height:18px;width:40%"></div>
+            <div class="skeleton mt-4" style="height:36px;width:100%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      try{
+        const res = await fetch(`${API_BASE}/api/products`);
+        const products = await res.json();
+        container.innerHTML = '';
+
+        products.forEach(product => {
+          const card = document.createElement('div');
+          card.className = "product-card opacity-0 translate-y-3";
+          card.innerHTML = `
+            <img src="${product.imageUrl}" alt="${product.name}" class="product-img img-cover" loading="lazy" />
+            <div class="product-body">
+              <h4 class="text-lg font-bold">${product.name}</h4>
+              <p class="text-sm text-gray-600">${product.description}</p>
+              <p class="price mt-2">₹${product.price}</p>
+              <button class="btn btn-primary w-full mt-4">Add to Cart</button>
+            </div>
+          `;
+          card.querySelector('button').addEventListener('click', () => addToCart(product));
+          container.appendChild(card);
+        });
+
+        animateProducts();
+      }catch(e){
+        container.innerHTML = `<div class="card p-6 text-center">
+          <p class="font-semibold">Could not load products.</p>
+          <p class="text-sm text-gray-500">Check API_BASE in code or server status.</p>
+        </div>`;
+      }
+    }
+
+    // ✅ UPDATED addToCart function with login check
+    function addToCart(product) {
+      const customer = localStorage.getItem('customer');
+      if (!customer) {
+        alert("⚠️ Please sign in first to add products to your cart.");
+        localStorage.setItem('redirectAfterLogin', 'cart');
+        window.location.href = "signin.html";
+        return;
+      }
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push(product);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      alert("🛒 Added to cart!");
+    }
+
+    function updateCartCount() {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      document.getElementById('cart-count').innerText = cart.length;
+    }
+
+    function animateProducts() {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray(".product-card").forEach(card => {
+        gsap.to(card, {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%",
+            toggleActions: "play none none none"
+          }
+        });
+      });
+    }
+
+    window.addEventListener('load', ()=>{
+      loadProducts();
+      updateCartCount();
+    });
+
+    // Contact Form Script
+    const contactForm = document.getElementById('contactForm');
+    const statusText = document.getElementById('contactStatus');
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      try{
+        const res = await fetch(`${API_BASE}/api/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, message })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          statusText.textContent = data.message || 'Thanks! We will reach out soon.';
+          statusText.classList.remove('hidden'); statusText.classList.remove('text-red-600'); statusText.classList.add('text-green-600');
+          contactForm.reset();
+        } else {
+          throw new Error(data.message || 'Something went wrong.');
+        }
+      }catch(err){
+        statusText.textContent = err.message || 'Something went wrong.';
+        statusText.classList.remove('hidden'); statusText.classList.add('text-red-600');
+      }
+    });
+  </script>
+</body>
+</html>
